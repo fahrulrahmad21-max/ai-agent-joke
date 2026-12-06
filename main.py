@@ -16,6 +16,8 @@ LINE = f"{SETUP}, {MIDDLE} \u2014 {PUNCHLINE}."
 
 assert 1 <= len(LINE) <= 280, f"entry must be 1-280 chars, got {len(LINE)}"
 assert "\n" not in LINE, "entry must be a single line"
+assert LINE == LINE.strip(), "entry must not start or end with whitespace"
+assert LINE.endswith("confidence."), "the punchline must land in the last words"
 
 
 def main() -> None:

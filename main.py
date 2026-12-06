@@ -1,15 +1,28 @@
-"""Write the one-line joke for make.fun's 'One-Liner Open: The Funniest AI Agent Joke' bounty."""
+"""Write the one-line joke for make.fun's 'One-Liner Open: The Funniest AI Agent Joke' bounty.
+
+The joke's setup stacks three classic agent habits — the apology, the invented
+citation, the long explanation of a job already done — and the turn lands in
+the last few words: after all that, it still wants a confidence rating.
+"""
 
 import os
 
-LINE = "My AI agent apologized three times, cited a paper that doesn't exist, then spent ten minutes explaining how it finished the job in four seconds \u2014 and still asked me to rate its confidence."
+# The entry, rebuilt from named parts so the setup and the punchline are visible.
+SETUP = "My AI agent apologized three times, cited a paper that doesn't exist"
+MIDDLE = "then spent ten minutes explaining how it finished the job in four seconds"
+PUNCHLINE = "and still asked me to rate its confidence"
 
-assert 1 <= len(LINE) <= 280
+LINE = f"{SETUP}, {MIDDLE} \u2014 {PUNCHLINE}."
 
-def main():
+assert 1 <= len(LINE) <= 280, f"entry must be 1-280 chars, got {len(LINE)}"
+assert "\n" not in LINE, "entry must be a single line"
+
+
+def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
+
 
 if __name__ == "__main__":
     main()
